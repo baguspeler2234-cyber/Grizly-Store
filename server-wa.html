@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #020617, #000);
+  color:#0ff;
+}
+
+/* GLOW EFFECT */
+.glow {
+  text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+}
+
+/* HEADER */
+header {
+  text-align:center;
+  padding:25px;
+  border-bottom:1px solid rgba(0,255,255,0.2);
+}
+
+header h1 {
+  font-size:22px;
+}
+
+header p {
+  font-size:12px;
+  color:#aaa;
+}
+
+/* CONTAINER */
+.container {
+  max-width:500px;
+  margin:auto;
+  padding:15px;
+}
+
+/* CARD */
+.card {
+  background: rgba(0,0,0,0.7);
+  border:1px solid rgba(0,255,255,0.2);
+  border-radius:15px;
+  padding:15px;
+  margin-top:15px;
+  box-shadow: 0 0 15px rgba(0,255,255,0.1);
+}
+
+/* INPUT */
+input, select {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid rgba(0,255,255,0.3);
+  background:#020617;
+  color:#0ff;
+}
+
+/* BUTTON */
+button {
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background: linear-gradient(90deg, #00f0ff, #00ff88);
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover {
+  box-shadow: 0 0 20px #0ff;
+  transform: scale(1.05);
+}
+
+/* PAYMENT */
+.payment {
+  display:none;
+  text-align:center;
+}
+
+.payment img {
+  width:200px;
+  margin-top:10px;
+  border:2px solid #0ff;
+  border-radius:10px;
+  box-shadow:0 0 10px #0ff;
+}
+
+/* STATUS */
+.status {
+  text-align:center;
+  font-size:13px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="glow">⚡ Grizly Store</h1>
+  <p>Fast • Auto • Secure</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h3 class="glow">🛒 Order</h3>
+
+  <input type="text" id="nama" placeholder="Username">
+
+  <select id="produk">
+    <option value="">Pilih Produk</option>
+    <option>Indonesia 100 numbers 30k</option>
+    <option>Malaysia 100 numbers 35k </option>
+    <option>Brazil 100 numbers 40k</option>
+  </select>
+
+  <select id="metode">
+    <option value="">Metode Pembayaran</option>
+    <option>DANA</option>
+    <option>GOPAY</option>
+  </select>
+
+  <button onclick="lanjut()">⚡ BAYAR SEKARANG</button>
+</div>
+
+<div class="card payment" id="payBox">
+  <h3 class="glow">💳 PAYMENT</h3>
+
+  <p id="info"></p>
+
+  <img src="https://via.placeholder.com/300x300.png?text=QR+NEON">
+
+  <p id="nomor"></p>
+
+  <button onclick="kirim()">🚀 KIRIM BUKTI</button>
+</div>
+
+<div class="card status">
+  <p id="status">Menunggu transaksi...</p>
+</div>
+
+</div>
+
+<script>
+function lanjut() {
+  let nama = document.getElementById("nama").value;
+  let produk = document.getElementById("produk").value;
+  let metode = document.getElementById("metode").value;
+
+  if(!nama || !produk || !metode) {
+    alert("Lengkapi semua!");
+    return;
+  }
+
+  document.getElementById("payBox").style.display = "block";
+
+  document.getElementById("info").innerText =
+    `Bayar ${produk} via ${metode}`;
+
+  if(metode === "DANA") {
+    document.getElementById("nomor").innerText = "DANA: 0881010254068";
+  } else {
+    document.getElementById("nomor").innerText = "GOPAY: 0881010254068";
+  }
+
+  document.getElementById("status").innerText = "Menunggu pembayaran...";
+}
+
+function kirim() {
+  let nama = document.getElementById("nama").value;
+  let produk = document.getElementById("produk").value;
+  let metode = document.getElementById("metode").value;
+
+  let admin = "6283893033614";
+
+  let text = `⚡ ORDER NEON\nNama: ${nama}\nProduk: ${produk}\nBayar: ${metode}`;
+
+  window.open(`https://wa.me/${admin}?text=${encodeURIComponent(text)}`);
+
+  document.getElementById("status").innerText = "Bukti dikirim ✔";
+}
+</script>
+
+</body>
+</html>
